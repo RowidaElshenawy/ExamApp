@@ -1,0 +1,2 @@
+export const API="https://exam-app.elevate-bootcamp.cloud";
+export  const token ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTY0MGRmYy04YzlkLTRmMzUtOTI3Zi0yMTcwZjNjMDRiZTEiLCJyb2xlIjoiVVNFUiIsImlhdCI6MTc3Mzg3MzQ2OSwiZXhwIjoxNzc0NDc4MjY5fQ.dZAvW7Z_29Op1K4Ih7hHh3hALq__juhlQKhVWuR0dBg"
