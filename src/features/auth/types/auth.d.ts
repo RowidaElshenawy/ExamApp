@@ -6,8 +6,7 @@ import { OTPSchema } from "../schemas/otp.schema";
 import { ControllerFieldState, Path, UseFormReturn } from "react-hook-form";
 import { profileSchema } from "../schemas/profle.schema";
 import { creatPasswordSchema } from "../schemas/creat-password.schema";
-import { ErrorResponce } from "@/shared/types/api";
-import { ValidationError } from "next/dist/compiled/amphtml-validator";
+import { ErrorResponce, ValidationError } from "@/shared/types/api";
 import { forgotPasswordSchema } from "../schemas/forgot-password.schema";
 import { forgotPassword } from './../apis/forgot-password.api';
 import { ResetPasswordSchema } from "../schemas/reset-password.schema";
@@ -31,6 +30,7 @@ export type TInputeFormProps<T extends FieldValues>={
   autoComplete?:string;
   inputRef?: React.RefObject<HTMLInputElement|null>;
   label:string;
+  className?:string;
 }
 //register
 export type RegisterFields=z.infer<typeof registerSchema>
@@ -49,13 +49,24 @@ export type verifyOtpReq={
     code:string;
     email:string;
 }
-
-export type VerifyOtpProps=VerifyOtpFormProps &{
-    setFocusEmail:(focusEmail:boolean)=>void
-}
-export type VerifyOtpFormProps={
+export type UseOtpSubmitFormProps={
     setStep:(step:Steps)=>void;
     email:string;
+}
+export type VerifyOtpProps=UseOtpSubmitFormProps & {
+    setFocusEmail:(focusEmail:boolean)=>void
+   
+}
+export type VerifyOtpFormProps=UseOtpSubmitFormProps &{
+    handleEdit:()=>void;
+    onSubmit:SubmitHandler<T>;
+    form:UseFormReturn<T>;
+    isPending:boolean;
+    error:Error|null;
+    data:ApiResponce<void>;
+    newEmail:string;
+    title:string;
+    emailFn:({email,newEmail}:{email?:string,newEmail?:string})=>void;
 }
 export type InputOTPPatternProps={
     value: string;
@@ -66,13 +77,27 @@ export type InputOTPPatternProps={
 //profile
 export type profileSchemaFields=z.infer<typeof profileSchema>
 export type TellUsMoreAboutYouProps={
+    title:"userAccount"|"userInfo"
+    form:UseFormReturn<T>;
+    onSubmit:SubmitHandler<T>;
+    firstNameRef:React.RefObject<HTMLInputElement | null>;
+    lastNameRef:React.RefObject<HTMLInputElement | null>;
+    firstNameError?:string;
+    lastNameError?:string;
+    usernameRef:React.RefObject<HTMLInputElement | null>;
+    usernameError?:string;
+    email?:string;
+    userName?:string;
+    phoneError?:string;
+    globalError?:string;
+}
+export type UseAuthMoreAboutYouProps={
     setStep:(step:Steps)=>void;
     setUserInfo:(user:UserInfo)=>void;
     email:string;
-    errorRegister:ValidationError;
+    errorRegister:ValidationError[];
     paths:string[];
 }
-
 //creatPassword
 export type creatPasswordSchemaFields=z.infer<typeof creatPasswordSchema>
 export type registerActionProps={
@@ -91,7 +116,7 @@ export type CreatPasswordProps={
     setStep:(step:Steps)=>void;
     paths:string[];
     setPaths:(paths:string[])=>void
-    setErrorRegister: (error: ValidationError) => void;
+    setErrorRegister: (errorRegister: ValidationError[]) => void;
 }
 //forgotPassword
 export type ForgotPasswordField=z.infer<typeof forgotPasswordSchema>

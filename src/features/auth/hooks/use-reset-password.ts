@@ -10,10 +10,10 @@ export default function useResetPassword(){
             return response
         },
         onSuccess:(data)=>{
-            console.log(data)
+            // console.log(data)
         },
         onError:(data)=>{
-            console.log(data)
+            // console.log(data)
         }
     })
 }

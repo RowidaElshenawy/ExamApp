@@ -24,7 +24,7 @@ export default function ForgotPasswordForm({setForgotPasswordSteps,setEmail}:For
     });
     //Function
     const onSubmit:SubmitHandler<ForgotPasswordField>=(values)=>{
-        console.log(values)
+        // console.log(values)
         forgotPassword(values,{
             onSuccess:(data)=>{
                 toast.success(data?.message)

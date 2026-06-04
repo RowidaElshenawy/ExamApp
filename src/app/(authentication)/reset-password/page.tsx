@@ -20,12 +20,12 @@ export default  function ResetPasswordPage(){
   //mutation
   const {mutate:resetPassword,isPending,error}=useResetPassword()
   //Errors
-  const errors:ValidationError =Array.isArray(error)? error:[]
+  const errors:ValidationError[] =Array.isArray(error)? error:[]
   const passwordError=errors?.find(e=>e.path === "newPassword")
   const passwordErrors=passwordError?.messages?.join(',') || passwordError?.message
   const confirmPassword=errors?.find(e=>e.path === "confirmPassword")?.message
   const tokenErrors=typeof error==="string" ? error :""
-  console.log(passwordErrors,"pass",confirmPassword,"con",tokenErrors,"token")
+  // console.log(passwordErrors,"pass",confirmPassword,"con",tokenErrors,"token")
   //Form
   const form=useForm<ResetPasswordField>({
     resolver:zodResolver(ResetPasswordSchema),
@@ -36,7 +36,7 @@ export default  function ResetPasswordPage(){
   })
   //Function
   const onSubmit:SubmitHandler<ResetPasswordField>=(values)=>{
-    console.log(values)
+    // console.log(values)
     if(token){
       resetPassword({...values,token},{
         onSuccess:(data)=>{
@@ -44,7 +44,7 @@ export default  function ResetPasswordPage(){
           router.replace("/login")
         },
         onError:(data)=>{
-          console.log(data)
+          // console.log(data)
           toast.error(typeof data==="string" ? data :"")
           router.replace("/forgot-password");
         }
@@ -56,7 +56,7 @@ export default  function ResetPasswordPage(){
     <div className='basis-4/5 h-2/4 '>
       <HeaderAuth>Create a New Password</HeaderAuth>
       <p className="text-gray-500 text-md font-normal mt-2.5 mb-10">Create a new strong password for your account.</p>
-      <PasswordForm passwordErrors={passwordErrors} confirmPassword={confirmPassword}  buttonText="Reset Password" form={form} onSubmit={onSubmit}  isPending={isPending}  labelPassword="New Password" labelConfirmedPassword="Confirm New Password" nameconfirmPassword="confirmPassword" namePassword="newPassword" tokenErrors={tokenErrors}/>
+      <PasswordForm key="resetPasswordPage" passwordErrors={passwordErrors} confirmPassword={confirmPassword}  buttonText="Reset Password" form={form} onSubmit={onSubmit}  isPending={isPending}  labelPassword="New Password" labelConfirmedPassword="Confirm New Password" nameconfirmPassword="confirmPassword" namePassword="newPassword" tokenErrors={tokenErrors}/>
     </div>
   )
 } 

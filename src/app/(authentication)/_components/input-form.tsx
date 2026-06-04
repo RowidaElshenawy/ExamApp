@@ -1,3 +1,4 @@
+//controlled
 'use client'
 import { TInputeFormProps } from "@/features/auth/types/auth";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/shared/components/ui/field";
@@ -8,7 +9,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Controller, FieldValues} from "react-hook-form";
 
-export default function InputForm<T extends FieldValues>({name,id,type,placeholder,htmlFor,description,form,autoComplete,inputRef,label}:TInputeFormProps<T>) {
+export default function InputForm<T extends FieldValues>({name,id,type,placeholder,htmlFor,description,form,autoComplete,inputRef,label,className}:TInputeFormProps<T>) {
       const [showPassword,setShowPassword]=useState(false);
   return (
       <FieldGroup>
@@ -19,7 +20,7 @@ export default function InputForm<T extends FieldValues>({name,id,type,placehold
               {/* Field */}
               {type==='password'?
               <div className="relative ">
-                <Input className="placeholder-gray-400 placeholder:text-sm placeholder:font-normal px-2.5 py-3.5 "
+                <Input className="placeholder-gray-400 placeholder:text-sm placeholder:font-normal px-2.5 py-3.5 rounded-none "
                   {...field}
                   aria-invalid={fieldState.invalid}
                   autoComplete={autoComplete}
@@ -34,8 +35,8 @@ export default function InputForm<T extends FieldValues>({name,id,type,placehold
                 <button className="absolute right-1 top-2/4 -translate-2/4 cursor-pointer text-gray-400" onClick={()=>setShowPassword(!showPassword)} >
                     {showPassword?<Eye size={18} /> :<EyeOff size={18} />}
                 </button>
-              </div>:type==='tel'?<PhoneInput  value={field.value} onChange={field.onChange} aria-invalid={fieldState.invalid} autoComplete={autoComplete} type={type} placeholder={placeholder} id={id} />
-                :<Input className="placeholder-gray-400 placeholder:text-sm placeholder:font-normal px-2.5 py-3.5 "
+              </div>:type==='tel'?<PhoneInput className={className} value={field.value} onChange={field.onChange} aria-invalid={fieldState.invalid} autoComplete={autoComplete} type={type} placeholder={placeholder} id={id} />
+                :<Input className={`placeholder-gray-400 placeholder:text-sm placeholder:font-normal px-2.5 py-3.5 rounded-none ${className}` }
                   {...field}
                   aria-invalid={fieldState.invalid}
                   autoComplete={autoComplete}

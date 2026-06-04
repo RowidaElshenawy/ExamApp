@@ -21,7 +21,7 @@ export default  function  BreadCrumb(){
           </BreadcrumbItem>
           {arrPath.map((item,index) =>{
             const href="/" + arrPath.slice(0,index+1).join("/")
-            console.log(href)
+            // console.log(href)
             return<div className="flex items-center " key={index}>
             <BreadcrumbSeparator />
             <BreadcrumbItem >

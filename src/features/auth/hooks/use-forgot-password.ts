@@ -10,10 +10,10 @@ export default function useForgotPassword(){
             return response
         },
         onSuccess:(data)=>{
-            console.log(data,"successforgotpassword")
+            // console.log(data,"successforgotpassword")
         },
         onError:(data)=>{
-            console.log(data,"errorforgotpassword")
+            // console.log(data,"errorforgotpassword")
         }
     })
 }

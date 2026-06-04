@@ -11,13 +11,18 @@ import useProfile from '@/features/auth/hooks/use-profile'
 import { CircleX } from 'lucide-react'
 import { ValidationError } from '@/shared/types/api'
 import PasswordForm from '@/shared/components/custom-ui/password-form'
+import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
+
 
 
 export default function CreateStrongPassword({userInfo,setStep,paths,setPaths,setErrorRegister}:CreatPasswordProps) {
+    //router
     const passwordRef=useRef<HTMLInputElement|null>(null)
     //mutation
     const {mutate:register,isPending,error}=useProfile();
-    const errors =Array.isArray(error)? error as ValidationError :[]
+    const errors =Array.isArray(error)? error as ValidationError[] :[]
+    // const errorString=typeof error === "string"? error:"";
     const passwordErrors=errors.find(e=>e.path==="password")?.messages?.join(',')
     const confirmPassword=errors.find(e=>e.path==="confirmPassword")?.message
     const newPaths=errors?.map((e) => e.path)
@@ -50,7 +55,7 @@ export default function CreateStrongPassword({userInfo,setStep,paths,setPaths,se
   return (
     <>
       <h2 className="text-blue-600 text-2xl font-bold font-inter mt-4 mb-8">Create a strong password</h2>
-      <PasswordForm buttonText='Create Account' nameconfirmPassword="confirmPassword" namePassword="password"   form={form} onSubmit={onSubmit} isPending={isPending} passwordErrors={passwordErrors} confirmPassword={confirmPassword} passwordRef={passwordRef} labelPassword="Password" labelConfirmedPassword="Confirm Password"/>
+      <PasswordForm key="creat-strong-password" buttonText='Create Account' nameconfirmPassword="confirmPassword" namePassword="password"   form={form} onSubmit={onSubmit} isPending={isPending} passwordErrors={ passwordErrors} confirmPassword={confirmPassword} passwordRef={passwordRef} labelPassword="Password" labelConfirmedPassword="Confirm Password"/>
     </>
   )
 }

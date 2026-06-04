@@ -12,6 +12,8 @@ export type EmailFormProps=FormProps & {
     emailRef?:React.RefObject<HTMLInputElement|null>;
     className?:string;
     setForgotPasswordSteps?:(forgotPasswordSteps:string)=>void;
+    title?:string;
+    name:string;
 }
 
 //PasswordForm
@@ -25,6 +27,9 @@ export type PasswordFormProps= FormProps &{
     namePassword:string; 
     buttonText:string;
     tokenErrors?:string;
+    title?:string;
+    labelCurrentPassword:string;
+    nameCurrentPassword:string;
 }
 
 //DiplomaButton
@@ -34,4 +39,15 @@ export type DiplomaButtonProps={
     icon?:React.ReactNode;
     title:string;
     disabled?:boolean;
+    type?:"button" | "reset" | "submit" | undefined;
+    isActive?:boolean
+}
+//uncontrolled input
+export type uncontrolledInputProps={
+    label:string;
+    value?:string;
+    type:string;
+    disabled?:boolean;
+    readOnly?:boolean;
+    className?:string;
 }

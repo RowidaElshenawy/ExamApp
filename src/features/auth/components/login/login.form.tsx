@@ -26,7 +26,7 @@ export default function LoginForm(){
     })
     //Functions
     const onSubmit:SubmitHandler<LoginFields>=(values)=>{
-        console.log(values,"values");
+        // console.log(values,"values");
         login(values);
     }
     // console.log(form.formState.errors)
@@ -37,7 +37,7 @@ export default function LoginForm(){
             <InputForm label="Password" name='password' id='input-field-password' type="password" placeholder='******' htmlFor="input-field-password" description="Forgot your password?" form={form} autoComplete="current-password"/>
             {/* submit feedback */}
             {/* {error?.message && <p className="text-sm text-red-600 font-normal bg-red-50 border border-red-600 p-2.5 text-center relative mt-4"><CircleX size={18} className="absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2"/>Something went wrong</p>} */}
-            {error?.message && <TextError textError="Something went wrong"/>}
+            {error && <TextError textError={error}/>}
             {/* submit button  */}
             <ButtonForm href="/register" text='Login' description='Don’t have an account? ' textLink='Create yours' isPending={isPending} form={form}/>
         </form>

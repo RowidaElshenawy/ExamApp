@@ -15,7 +15,7 @@ export default function ExamsList({setDiplomaTitle}:IExamsListProps){
             setDiplomaTitle(allExams[0].diploma.title)
         }
     },[allExams,setDiplomaTitle])
-    console.log(exams,error,"r")
+    // console.log(exams,error,"r")
     return(
         <>
         <InfiniteScroll

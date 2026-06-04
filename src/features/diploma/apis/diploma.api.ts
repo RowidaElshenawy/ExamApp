@@ -13,7 +13,7 @@ export default async function getDiplomas(req:NextRequest){
     const page=Number(req.nextUrl.searchParams.get('page')||1);
     const limit=Number(req.nextUrl.searchParams.get('limit')||defaultLimit);
     const token =await getToken({req})
-    console.log(token,"tttttttttttt")
+    // console.log(token,"tttttttttttt")
     if(!token) return responses.unauthorized
     const response=await fetch(`${process.env.NEXT_PUBLIC_API}/api/diplomas?page=${page}&limit=${limit}`,{
         method:'GET',

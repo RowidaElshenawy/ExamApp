@@ -28,9 +28,9 @@ export default function RegisterForm({setStep,setEmail, emailRef}:RegisterFormPr
                 setStep("otp")
             }
         })
-        console.log(values)
+        // console.log(values)
     }
     return(
-        <EmailForm form={form}  onSubmit={onSubmit}  isPending={isPending} error={error} emailRef={emailRef}/>
+        <EmailForm name="email" key="registerEmailForm" form={form}  onSubmit={onSubmit}  isPending={isPending} error={error} emailRef={emailRef}/>
     )
 }

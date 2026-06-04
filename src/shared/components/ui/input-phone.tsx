@@ -35,10 +35,15 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
       return (
         <RPNInput.default
           ref={ref}
-          className={cn("flex", className)}
+          className={cn("flex ", className)}
           flagComponent={FlagComponent}
           countrySelectComponent={CountrySelect}
-          inputComponent={InputComponent}
+          inputComponent={(props) => (
+              <InputComponent
+                {...props}
+                className={className}
+              />
+            )}
           smartCaret={false}
           value={value || undefined}
           /**
@@ -63,7 +68,7 @@ const InputComponent = React.forwardRef<
   React.ComponentProps<"input">
 >(({ className, ...props }, ref) => (
   <Input
-    className={cn("rounded-e-lg rounded-s-none", className)}
+    className={cn(" rounded-none border-l-0", className)}
     {...props}
     ref={ref}
   />
@@ -102,8 +107,9 @@ const CountrySelect = ({
         <Button
           type="button"
           variant="outline"
-          className="flex gap-1 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10"
+          className="flex gap-1  rounded-none border-r-0 px-3 focus:z-10"
           disabled={disabled}
+          
         >
           <FlagComponent
             country={selectedCountry}
@@ -149,6 +155,7 @@ const CountrySelect = ({
                       selectedCountry={selectedCountry}
                       onChange={onChange}
                       onSelectComplete={() => setIsOpen(false)}
+                      
                     />
                   ) : null,
                 )}
@@ -175,12 +182,13 @@ const CountrySelectOption = ({
   onSelectComplete,
 }: CountrySelectOptionProps) => {
   const handleSelect = () => {
+    localStorage.setItem("selected-country",`+${RPNInput.getCountryCallingCode(country)}`)
     onChange(country);
     onSelectComplete();
   };
 
   return (
-    <CommandItem className="gap-2" onSelect={handleSelect}>
+    <CommandItem className="gap-2 " onSelect={handleSelect}  >
       <FlagComponent country={country} countryName={countryName} />
       <span className="flex-1 text-sm">{countryName}</span>
       <span className="text-sm text-foreground/50">{`+${RPNInput.getCountryCallingCode(country)}`}</span>
@@ -192,12 +200,19 @@ const CountrySelectOption = ({
 };
 
 const FlagComponent = ({ country, countryName }: RPNInput.FlagProps) => {
+
   const Flag = flags[country];
 
   return (
-    <span className="flex h-4 w-6 overflow-hidden rounded-sm bg-foreground/20 [&_svg:not([class*='size-'])]:size-full">
+    <>
+    <span className="flex  h-4 w-6 overflow-hidden  bg-foreground/20 [&_svg:not([class*='size-'])]:size-full">
       {Flag && <Flag title={countryName} />}
     </span>
+    {Flag&& <>
+      <span className="flex-1 text-sm font-medium">{countryName}</span>
+      <span className="text-sm  text-gray-950 font-medium">{`(+${RPNInput.getCountryCallingCode(country)})`}</span>
+    </>} 
+    </>
   );
 };
 

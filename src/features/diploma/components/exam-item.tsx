@@ -8,7 +8,7 @@ export default function ExamItem({exam}:IExamItemProps){
     //navigation
     const router=useRouter()
     const[showMore,setShowMore]=useState(false)
-    console.log(exam.description.length)
+    // console.log(exam.description.length)
     //function
     const handleStart=()=>{
         localStorage.setItem(`examTime-${exam.id}`, exam?.duration.toString())

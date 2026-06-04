@@ -2,7 +2,7 @@ export interface ErrorResponce{
     status:false;
     message:string;
     code:number;
-    errors?:ValidationError;
+    errors?:ValidationError[];
 }
 export interface SuccessResponce<T>{
     status:true;
@@ -15,7 +15,7 @@ export type ValidationError={
     path:string;
     messages?:string[];
     message?:string
-}[]
+}
 
 export interface IDocumentFields{
     immutable:boolean;

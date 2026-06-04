@@ -14,7 +14,7 @@ export default function DiplomaList(){
     const allDiplomas=useMemo(()=>diplomaPages?.pages.flatMap((page)=>page.payload.data)||[],[diplomaPages])
     if(isLoading)return <div>loading......</div>
     if(error)return<div>Error:{error.message}</div>
-    console.log(diplomaPages,"dp",allDiplomas.length)
+    // console.log(diplomaPages,"dp",allDiplomas.length)
     return(
         <InfiniteScroll
         dataLength={allDiplomas.length}      

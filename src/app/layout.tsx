@@ -4,6 +4,7 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import Providers from "@/shared/context/global/provider";
 import { Toaster } from "sonner";
+import { Check } from "lucide-react";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -36,7 +37,11 @@ export default function RootLayout({
       >
         <Providers>
           {children}
-           <Toaster />
+           <Toaster icons={{ success: <Check color="green" size={18}/> }}  toastOptions={{
+              classNames: {
+                success: "!bg-gray-800 !text-white !gap-2.5 !p-4", 
+              },
+            }}/>
         </Providers>
       </body>
     </html>

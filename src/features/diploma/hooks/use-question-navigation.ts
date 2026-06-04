@@ -5,7 +5,7 @@ import { useExam } from "./use-exam";
 export default function useQuestionNavigation(){
     const {data:allQuestions,isLoading,error}=useExam()
     const questions=allQuestions?.payload.questions||[]
-    console.log(questions,"fromuseqnav")
+    // console.log(questions,"fromuseqnav")
       //variables
         const [currentIndex,setCurrentIndex]=useState(0);
         const currentQuestion=questions?.[currentIndex];
@@ -26,10 +26,13 @@ export default function useQuestionNavigation(){
                 setCurrentIndex((prev)=>prev+1)
             }
         }
+        const resetQuestions = () => {
+            setCurrentIndex(0)
+        }
         useEffect(()=>{
-            console.log(questions,"ue")
+            // console.log(questions,"ue")
         },[questions])
-        return{questions,totalQuestions,answered,currentQuestion,disabledPrevButton,disabledNextButton,progressNumber,prevQuestion,nextQuestion,isLoading,error}
+        return{resetQuestions,questions,totalQuestions,answered,currentQuestion,disabledPrevButton,disabledNextButton,progressNumber,prevQuestion,nextQuestion,isLoading,error}
 }
 
 

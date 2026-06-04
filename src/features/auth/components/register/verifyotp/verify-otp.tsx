@@ -1,19 +1,23 @@
 'use client'
-import { VerifyOtpProps} from "@/features/auth/types/auth";
+import { VerifyOtpFields, VerifyOtpProps} from "@/features/auth/types/auth";
 import VerifyOtpForm from "@/features/auth/components/register/verifyotp/verify-otp.form";
+import useOtpSubmitForm from "@/features/auth/hooks/use-otp-submit";
+import { SubmitHandler, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { OTPSchema } from "@/features/auth/schemas/otp.schema";
+import UseVerifyOTP from "@/features/auth/hooks/use-otp";
+import { useEffect, useState } from "react";
+import useRegister from "@/features/auth/hooks/use-register";
 export default function VerifyOtp({email,setStep,setFocusEmail}:VerifyOtpProps) {
-    const handleEdit=()=>{
-    setStep("register")
-    setFocusEmail(true)
-    }
+
+  const {onSubmit,form,isPending,error,data,register}=useOtpSubmitForm({email,setStep})
+  
+  const handleEdit=()=>{
+  setStep("register")
+  setFocusEmail(true)
+  }
   
   return (
-    <>
-    <h2 className="text-blue-600 text-2xl font-bold font-inter mt-4 mb-2.5">Verify OTP</h2>
-    <p className="text-md font-normal text-gray-500">Please enter the 6-digits code we have sent to:
-        <span className="text-gray-800 font-medium">{email}.<button className="text-blue-600 mr-0.5" onClick={()=>handleEdit()}>Edit</button></span>
-    </p>
-    <VerifyOtpForm setStep={setStep} email={email}/>
-    </>
+    <VerifyOtpForm key="otpEmail"  email={email} setStep={setStep} handleEdit={handleEdit} onSubmit={onSubmit} form={form} isPending={isPending} error={error} data={data} emailFn={register}/>
   )
 }

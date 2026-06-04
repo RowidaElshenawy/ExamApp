@@ -13,7 +13,7 @@ export default function useExams(){
     const diplomaId=searchParamsResult.get('diplomaId')
     const page=searchParamsResult.get('page')
     const diplomaTitle=paramsResult.diplomaTitle
-    console.log(diplomaTitle)
+    // console.log(diplomaTitle)
     return useInfiniteQuery({
         queryKey:['exams-by-diploma-id',diplomaId,limit,page],
        queryFn:async ({pageParam})=>{

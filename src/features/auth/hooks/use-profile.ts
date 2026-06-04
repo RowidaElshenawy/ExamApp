@@ -9,12 +9,13 @@ export default function useProfile(){
         mutationFn:async(fields:registerActionProps)=>{
             const response= await registerAction(fields);
             // if(response && !response.status) throw new Error(response.errors?.flatMap((e)=>e.message || e.messages).join(",")||response.message||"Registration failed")
-            if(response && !response.status) throw response.errors
+            if(response && !response.status) throw response.errors 
             return response
         },
         onSuccess:(data)=>{
             console.log(data)
-            router.replace("/login")
+            // router.push("/login")
+            // location.href="/login"
         },
         onError:(data)=>{
             console.log(data,"dataerrorprofile")
