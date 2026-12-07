@@ -23,9 +23,9 @@ export type ProgressWithLabelProps={
 }
 
  export type RadioGroupFieldsetProps={
-    currentQuestion:Question;
-    answers:Answers;
-    setAnswers:React.Dispatch<React.SetStateAction<Answers>>;
+    currentQuestion?:Question;
+    answers?:Answers;
+    setAnswers?:React.Dispatch<React.SetStateAction<Answers>>;
     mode:"result"|"questions";
     correctAnswer?:{
         id:string;

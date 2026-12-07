@@ -20,7 +20,7 @@ export function RadioGroupFieldset({currentQuestion,answers,setAnswers,mode,sele
     const options=mode==="result"? filteredAnswers:currentQuestion?.answers
     console.log(options,"options")
     const handleAnswer=(value:string)=>{
-      if(mode==="result") return
+      if(mode==="result" || !currentQuestion || !setAnswers) return
         setAnswers((prev:Answers)=>{
            const filtered= prev.filter((a)=> a.questionId !== currentQuestion.id)
            return[
@@ -37,7 +37,7 @@ export function RadioGroupFieldset({currentQuestion,answers,setAnswers,mode,sele
       <FieldDescription className="pt-6 font-semibold text-2xl text-blue-600 ">
         {mode==="result" ?questionText :currentQuestion?.text}
       </FieldDescription>
-      <RadioGroup disabled={mode==="result"} value={mode=== "result"  ? selectedAnswer?.id :answers.find(a=>a.questionId === currentQuestion.id)?.answerId}  onValueChange={handleAnswer}  className="gap-2.5">
+      <RadioGroup disabled={mode==="result"} value={mode=== "result"  ? selectedAnswer?.id :answers?.find(a=>a.questionId === currentQuestion?.id)?.answerId}  onValueChange={handleAnswer}  className="gap-2.5">
         {options?.map((answer)=>{
           const isCorrect=answer?.id===correctAnswer?.id;
           const isSelected=answer?.id===selectedAnswer?.id;

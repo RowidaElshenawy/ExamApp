@@ -31,8 +31,8 @@ export default function Result({data,examId,setExamState,setAnswers,resetQuestio
                                     bgStrokeColor: "#EF4444",    
                                     barWidth: 10,
                                     shape: "full",
-                                    boxShadow: "none",
-                                    strokeLinecap: 'cut',
+                                    // boxShadow: "none",
+                                    strokeLinecap: 'butt',
     
                                 }}
                             />

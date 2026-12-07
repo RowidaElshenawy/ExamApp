@@ -18,8 +18,8 @@ export  default function  QuestionProgress({min,sec,percentage,progressNumber,an
                                 bgStrokeColor: "#DBEAFE",    
                                 barWidth: 10,
                                 shape: "full",
-                                boxShadow: "none",
-                                strokeLinecap: 'cut',
+                                // boxShadow: "none",
+                                strokeLinecap: 'butt',
 
                             }}
                         />

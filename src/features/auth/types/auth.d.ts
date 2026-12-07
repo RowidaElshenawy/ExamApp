@@ -81,11 +81,11 @@ export type TellUsMoreAboutYouProps={
     title:"userAccount"|"userInfo"
     form:UseFormReturn<T>;
     onSubmit:SubmitHandler<T>;
-    firstNameRef:React.RefObject<HTMLInputElement | null>;
-    lastNameRef:React.RefObject<HTMLInputElement | null>;
+    firstNameRef?:React.RefObject<HTMLInputElement | null>;
+    lastNameRef?:React.RefObject<HTMLInputElement | null>;
     firstNameError?:string;
     lastNameError?:string;
-    usernameRef:React.RefObject<HTMLInputElement | null>;
+    usernameRef?:React.RefObject<HTMLInputElement | null>;
     usernameError?:string;
     email?:string;
     userName?:string;

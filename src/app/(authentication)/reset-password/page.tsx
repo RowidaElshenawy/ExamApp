@@ -9,9 +9,9 @@ import { ResetPasswordSchema } from "@/features/auth/schemas/reset-password.sche
 import useResetPassword from "@/features/auth/hooks/use-reset-password";
 import { ValidationError } from "@/shared/types/api";
 import { toast } from "sonner";
+import { Suspense } from "react";
 
-
-export default  function ResetPasswordPage(){
+function ResetPasswordForm(){
   //navigate 
   const router =useRouter()
   //token
@@ -60,3 +60,10 @@ export default  function ResetPasswordPage(){
     </div>
   )
 } 
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ResetPasswordForm />
+    </Suspense>
+  );
+}
