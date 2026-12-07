@@ -8,6 +8,7 @@ import { ApiResponce } from "@/shared/types/api";
 export default async function ChangePassword({req,fields}:changePasswordProps){
     const token=await getToken({req})
     if(!token) return responses.unauthorized
+    console.log("REQ:", req);
     const response=await fetch(`${process.env.NEXT_PUBLIC_API}/api/users/change-password`,{
         method:'POST',
         headers:{

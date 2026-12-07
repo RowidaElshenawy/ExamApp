@@ -14,7 +14,7 @@ export default function useProfile(){
         },
         onSuccess:(data)=>{
             console.log(data)
-            // router.push("/login")
+            router.push("/login")
             // location.href="/login"
         },
         onError:(data)=>{

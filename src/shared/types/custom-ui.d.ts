@@ -13,7 +13,6 @@ export type EmailFormProps=FormProps & {
     className?:string;
     setForgotPasswordSteps?:(forgotPasswordSteps:string)=>void;
     title?:string;
-    name:string;
 }
 
 //PasswordForm
@@ -51,3 +50,7 @@ export type uncontrolledInputProps={
     readOnly?:boolean;
     className?:string;
 }
+export type DropdownMenuIconsProps = {
+  trigger: ReactNode;
+  children: ReactNode;
+};

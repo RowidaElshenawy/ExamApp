@@ -1,13 +1,15 @@
 'use client'
-import useChangePassword from "@/features/diploma/hooks/use-change-password";
-import { changePasswordSchema } from "@/features/diploma/schemas/change-password.schema";
-import { changePasswordFields } from "@/features/diploma/types/change-email";
-import PasswordForm from "@/shared/components/custom-ui/password-form";
-import { ValidationError } from "@/shared/types/api";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { SubmitHandler, useForm} from "react-hook-form";
 
-export default function ChangePasswordPage(){
+import useChangePassword from "@/features/diploma/hooks/use-change-password";
+import { changePasswordFields } from "@/features/diploma/types/change-email";
+import PasswordForm from "./password-form";
+import { SubmitHandler,useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ValidationError } from "@/shared/types/api";
+import { changePasswordSchema } from "@/features/diploma/schemas/change-password.schema";
+
+
+export default function ChangePasswordComponent(){
     //mutation
      const {mutate:changePasswordMutate,isPending,error}=useChangePassword();
      const errors=Array.isArray(error)? error as ValidationError[] :[]

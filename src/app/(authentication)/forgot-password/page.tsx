@@ -24,7 +24,7 @@ export default function ForgotPasswordPage() {
       <ForgotPasswordForm setForgotPasswordSteps={setForgotPasswordSteps} setEmail={setEmail}/>
       </>}
       {forgotPasswordSteps==="passwordResetSent" && <PasswordResetSent setForgotPasswordSteps={setForgotPasswordSteps} email={email} />}
-      {/* <CreatNewPassword/>} */}
+      {/* <CreatNewPassword/> */}
       {/* test password input */}
       {/* <InputPassword/> */}
 

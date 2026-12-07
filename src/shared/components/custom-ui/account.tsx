@@ -1,14 +1,11 @@
 'use client'
-import TellUsMoreAboutYou from '@/shared/components/custom-ui/tell-us-more-about-you'
-import Heading from '@/app/(dashboard)/_components/heading'
-import AccountSidebar from '@/features/diploma/components/account-sidbar'
-import {  UserIcon } from 'lucide-react'
-import useDiplomaMoreAboutYou from '@/features/diploma/hooks/use-diploma-more-about-you'
-import { useState } from 'react'
-import { toast } from 'sonner'
+
+import useDiplomaMoreAboutYou from "@/features/diploma/hooks/use-diploma-more-about-you"
+import TellUsMoreAboutYou from "./tell-us-more-about-you"
 
 
-export default function AccountPage (){
+
+export default function Account(){
 
   const{form,onSubmit,userName,email,firstNameError,lastNameError,phoneError,globalError}=useDiplomaMoreAboutYou()
   return (<>

@@ -38,7 +38,7 @@ export default function TellUsMoreAboutYou({form,onSubmit,firstNameRef,lastNameR
                     {firstNameError && <p className="text-red-600 text-md">{ firstNameError}</p>}
                     {lastNameError&& <p className="text-red-600 text-md">{lastNameError}</p>}
                 </div>
-                {title==="userAccount"?<UncontrolledInput label="Username" value={userName} type="text" disabled className="bg-gray-100 border border-gray-200 text-gray-600"/>
+                {title==="userAccount"?<UncontrolledInput label="Username" value={userName ??""} type="text" disabled className="bg-gray-100 border border-gray-200 text-gray-600"/>
                 :<InputForm label="Username" inputRef={usernameRef} name="username" id="input-field-username" type="text" placeholder="user123" htmlFor="input-field-username" form={form} />}
                 {usernameError&& <p className="text-red-600 text-md">{usernameError}</p>}
                 {title==="userAccount" &&
@@ -47,7 +47,7 @@ export default function TellUsMoreAboutYou({form,onSubmit,firstNameRef,lastNameR
                         {/* <AlertDialogTrigger > */}
                                 <span onClick={()=>setShowModal(true)} className="cursor-pointer text-blue-600 text-sm font-medium flex gap-1.5 justify-end mb-1.5"><PencilLine size={16} />Change</span>
                         {/* </AlertDialogTrigger> */}
-                        <UncontrolledInput label="Email" type="email" value={email} readOnly/>
+                        <UncontrolledInput label="Email" type="email" value={email ?? ""} readOnly/>
                     </div>
                 }
                 <InputForm className={title==="userAccount"?"placeholder:text-gray-800":""} label="Phone" name="phone" id="input-field-phone" type="tel" placeholder="1012345678" htmlFor="input-field-phone" form={form} />

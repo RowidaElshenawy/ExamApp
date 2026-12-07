@@ -1,8 +1,25 @@
 import { AppSidebar } from "@/app/(dashboard)/_components/app-siebar";
 import BreadCrumb from "@/features/diploma/components/breadcrumb";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/shared/components/ui/sidebar";
-
-export default function DashboardLayout({children}:{children:React.ReactNode}){
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/auth";
+import { redirect } from "next/navigation";
+type Props = {
+  user: React.ReactNode;
+  admin: React.ReactNode;
+  children: React.ReactNode;
+};
+export default async function DashboardLayout({user,admin,children }:Props){
+    const session = await getServerSession(authOptions);
+    if (!session) {
+        redirect("/login");
+    }
+    const role = session.user.role;
+    const isAdmin = role === "ADMIN" ;
+    const isUser = role === "USER";
+    if (!isAdmin && !isUser) {
+       redirect("/login");
+    }
     return(
         
             <SidebarProvider className="flex">
@@ -16,7 +33,7 @@ export default function DashboardLayout({children}:{children:React.ReactNode}){
                         <BreadCrumb/>
                         {/* content */}
                         <div className=" p-6 pb-5.5 grow bg-gray-50">
-                        {children}
+                          {isAdmin?admin: user}           
                         </div>
                     </main>
                 </SidebarInset>

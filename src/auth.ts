@@ -2,6 +2,7 @@ import { NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { login } from "./features/auth/apis/auth.api";
 import { loginSchema } from "./features/auth/schemas/login.schema";
+import { UserRole } from "./features/auth/types/user";
 
 export const authOptions:NextAuthOptions={
     pages:{
@@ -21,8 +22,11 @@ export const authOptions:NextAuthOptions={
                 const payload=await login(result.data)
                 if(!payload.status) throw new Error(payload.message)
                 return{
+                    id: payload.payload.user.id,
                     user:payload.payload.user,
-                    token:payload.payload.token
+                    token:payload.payload.token,
+                    role: payload.payload.user.role 
+
             }
             }
         })
@@ -31,7 +35,8 @@ export const authOptions:NextAuthOptions={
         jwt:({token,user,trigger,session})=>{
             if(user){
                 token.user=user.user;
-                token.token=user.token
+                token.token=user.token;
+                token.role = user.user.role;
             }
             if(trigger==='update'&&session){
                 token.user=session.user
