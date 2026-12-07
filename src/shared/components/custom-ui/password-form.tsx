@@ -9,9 +9,9 @@ export default function PasswordForm({form,onSubmit,error,isPending,passwordErro
     return(
         <form onSubmit={form.handleSubmit(onSubmit)}>
                 <FieldGroup className='gap-4'>
-                    {title==="changePasswordPage" &&                     
+                    {title==="changePasswordPage" &&  labelCurrentPassword && nameCurrentPassword &&  (                   
                     <InputForm label={labelCurrentPassword}  name={nameCurrentPassword} id='input-field-current-password' type="password" placeholder='******' htmlFor="input-field-current-password" form={form}/>
-                    }
+                    )}
                     <InputForm label={labelPassword} inputRef={passwordRef} name={namePassword} id='input-field-password' type="password" placeholder='******' htmlFor="input-field-password" form={form}/>
                     <InputForm label={labelConfirmedPassword}  name={nameconfirmPassword} id='input-field-confirm-password' type="password" placeholder='******' htmlFor="input-field-Confirm-password" form={form}/>
                         {passwordErrors && <TextError textError={passwordErrors}/>}

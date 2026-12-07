@@ -1,5 +1,5 @@
 "use client"
-import AdminTable from "@/features/admin/types/table"
+import AdminTable from "@/features/admin/components/table"
 import DiplomaPagination from "./diploma-pagination"
 import { useState } from "react"
 import { TImmutable ,TSortOrder,TSortBy, FilterValues} from "../types/admin-filter"
@@ -20,8 +20,8 @@ export default function DiplomaAdmin(){
         sortOrder,
         immutable,
     });
-    const diplomas = data?.payload?.data ;
-    const lastPage = data?.payload?.metadata?.totalPages;
+    const diplomas = data?.payload?.data ??[];
+    const lastPage = data?.payload?.metadata?.totalPages ??1;
     const total = data?.payload?.metadata?.total ?? 0;
     const limit = 12;
     const start = (currentPage - 1) * limit + 1;

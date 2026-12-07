@@ -18,6 +18,6 @@ export default function VerifyOtp({email,setStep,setFocusEmail}:VerifyOtpProps) 
   }
   
   return (
-    <VerifyOtpForm key="otpEmail"  email={email} setStep={setStep} handleEdit={handleEdit} onSubmit={onSubmit} form={form} isPending={isPending} error={error} data={data} emailFn={register}/>
+    <VerifyOtpForm key="otpEmail"  email={email} setStep={setStep} handleEdit={handleEdit} onSubmit={onSubmit} form={form} isPending={isPending} error={error} data={data} emailFn={(values) => register({ email: values.email ?? email })}/>
   )
 }

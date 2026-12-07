@@ -64,9 +64,10 @@ export type VerifyOtpFormProps=UseOtpSubmitFormProps &{
     isPending:boolean;
     error:Error|null;
     data:ApiResponce<void>;
-    newEmail:string;
-    title:string;
-    emailFn:({email,newEmail}:{email?:string,newEmail?:string})=>void;
+    newEmail?:string;
+    title?:string;
+    // emailFn:({email,newEmail}:{email?:string,newEmail?:string})=>void;
+    emailFn: (...args: any[]) => void;
 }
 export type InputOTPPatternProps={
     value: string;

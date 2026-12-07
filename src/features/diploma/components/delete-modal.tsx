@@ -17,10 +17,13 @@ import { X } from "lucide-react"
 import useDeleteAccount from "../hooks/use-delete-account"
 import TextError from "@/shared/components/custom-ui/text-error"
 import { useSession } from "next-auth/react"
-export function DeleteAccountModal({setShowDeleteAccountModal}) {
+type DeleteAccountModalProps = {
+  setShowDeleteAccountModal: React.Dispatch<React.SetStateAction<boolean>>;
+};
+export function DeleteAccountModal({setShowDeleteAccountModal}: DeleteAccountModalProps) {
     const session=useSession()
     const {mutate:deleteAccountMutate,error,isPending}=useDeleteAccount() 
-    const handleClick=(e)=>{e.preventDefault();
+    const handleClick=(e:React.MouseEvent<HTMLButtonElement>)=>{e.preventDefault();
         if(session?.data?.user.role !=="SUPERADMIN"){
           deleteAccountMutate(undefined,{
             onSuccess:(data)=>{
@@ -44,7 +47,7 @@ export function DeleteAccountModal({setShowDeleteAccountModal}) {
            This action is permanent and cannot be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
-        {error && <TextError textError={error}/>}
+        {error && <TextError textError={error.message}/>}
         <AlertDialogFooter className="max-sm:items-center  font-geist-mono font-medium text-sm py-6 px-14 bg-gray-50 border border-t-gray-200 gap-2.5 ">
           <AlertDialogCancel className="bg-gray-200 text-gray-800 w-54.25 h-11.5 py-3.5 " >Cancel</AlertDialogCancel>
           <AlertDialogAction disabled={isPending} onClick={(e)=>handleClick(e)} className="bg-red-600 w-54.25 h-11.5 py-3.5 rounded-none" >Yes, delete</AlertDialogAction>

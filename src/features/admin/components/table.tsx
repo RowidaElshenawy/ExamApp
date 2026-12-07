@@ -40,7 +40,7 @@ export default function AdminTable({onSort,data}:AdminTableProps){
             <tbody>
                 {data && data.map(item=>(
                 <tr key={item.id} className="border border-b-gray-100 p-1.5 ">
-                    <td className=" h-20 w-17.5" ><div className="relative w-full h-full"><Image alt={item.title} src={item.image}   fill className="object-contain"/></div></td>
+                    <td className=" h-20 w-17.5" ><div className="relative w-full h-full">{item.image && (<Image alt={item.title} src={item.image}   fill className="object-contain"/>)}</div></td>
                     <td className="text-gray-800 text-sm">{item.title}</td>
                     <td className="text-gray-500 text-sm">{item.description}</td>
                     <td>

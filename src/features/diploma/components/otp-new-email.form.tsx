@@ -28,6 +28,7 @@ export default function OTPNewEmailChange({setEmailChangeStep,newEmail,setShowMo
         if(values){
             otpEmailChange(values,{
                 onSuccess:(data)=>{
+                    if(data.status){
                     update({user:{
                         ...data?.payload.user
                         ,email:newEmail?.newEmail
@@ -36,7 +37,7 @@ export default function OTPNewEmailChange({setEmailChangeStep,newEmail,setShowMo
                     setEmailChangeStep("changeEmail")
                     setShowModal(false)
                     toast.success("Your Email is changed")
-                   
+                }
                 }
             })
         }
@@ -47,6 +48,6 @@ export default function OTPNewEmailChange({setEmailChangeStep,newEmail,setShowMo
     }
    
     return(
-            <VerifyOtpForm key="OTPnewEmailchange" newEmail={newEmail?.newEmail} title="OTPEmailChange" onSubmit={onSubmit} form={form} isPending={isPending} data={data} error={error} handleEdit={handleEdit} emailFn={changeEmail}/>
+            <VerifyOtpForm key="OTPnewEmailchange" email={newEmail?.newEmail ?? ""} setStep={() => {}} newEmail={newEmail?.newEmail} title="OTPEmailChange" onSubmit={onSubmit} form={form} isPending={isPending} data={data} error={error} handleEdit={handleEdit} emailFn={changeEmail}/>
     )
 }

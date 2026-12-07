@@ -5,7 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { changeEmailSchema } from "../schemas/change-email.schema";
 import { changeEmailField} from "../types/change-email";
 import { toast } from "sonner";
-export default function ChangeEmailForm({setEmailChangeStep,setNewEmail}){
+import { ChangeEmailFormProps } from "../types/change-email";
+export default function ChangeEmailForm({setEmailChangeStep,setNewEmail}:ChangeEmailFormProps){
     //mutation
     const {mutate:changeEmail,error,isPending}=useChangeEmail()
     //form
@@ -29,7 +30,7 @@ export default function ChangeEmailForm({setEmailChangeStep,setNewEmail}){
         }
     }
     return(
-        <EmailForm name="newEmail" key="changeEmailForm" title="changeEmailForm" form={form} onSubmit={onSubmit} error={error} isPending={isPending} />
+        <EmailForm  key="changeEmailForm" title="changeEmailForm" form={form} onSubmit={onSubmit} error={error} isPending={isPending} />
     )
 }
 

@@ -46,3 +46,7 @@ export type OTPNewEmailChangeProps={
     };
     setShowModal:(showModal:boolean)=>void;
 }
+export type ChangeEmailFormProps = {
+  setEmailChangeStep: React.Dispatch<React.SetStateAction<EmailChangeStep>>;
+  setNewEmail: React.Dispatch<React.SetStateAction<string>>;
+};

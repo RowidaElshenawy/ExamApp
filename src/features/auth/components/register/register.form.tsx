@@ -31,6 +31,6 @@ export default function RegisterForm({setStep,setEmail, emailRef}:RegisterFormPr
         // console.log(values)
     }
     return(
-        <EmailForm name="email" key="registerEmailForm" form={form}  onSubmit={onSubmit}  isPending={isPending} error={error} emailRef={emailRef}/>
+        <EmailForm  key="registerEmailForm" form={form}  onSubmit={onSubmit}  isPending={isPending} error={error} emailRef={emailRef}/>
     )
 }

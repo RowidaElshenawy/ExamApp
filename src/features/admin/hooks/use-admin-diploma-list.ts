@@ -19,13 +19,17 @@ export function useAdminDiplomaList(params: UseAdminDiplomaListProps) {
         url.searchParams.set("search", params.search);
       }
 
-      if (params.immutable !== "null") {
-        url.searchParams.set("immutable", params.immutable);
-      }
+     if (params.immutable && params.immutable !== "null") {
+      url.searchParams.set("immutable", params.immutable);
+    }
 
+    if (params.sortBy) {
       url.searchParams.set("sortBy", params.sortBy);
-      url.searchParams.set("sortOrder", params.sortOrder);
+    }
 
+    if (params.sortOrder) {
+      url.searchParams.set("sortOrder", params.sortOrder);
+    }
       const response = await fetch(url);
 
       const data: ApiResponce<IPaginatedResponse<IDiploma>> =

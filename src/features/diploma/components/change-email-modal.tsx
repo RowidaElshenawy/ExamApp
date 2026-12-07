@@ -17,7 +17,7 @@ import OTPNewEmailChange from "./otp-new-email.form"
 
 export function ChangeEmailModal({setShowModal}:changeEmailModalProps) {
   const[emailChangeStep,setEmailChangeStep]=useState<EmailChangeStep>("changeEmail")
-  const[newEmail,setNewEmail]=useState()
+  const[newEmail,setNewEmail]=useState<string>("")
   return (
 
       <AlertDialogContent>
@@ -35,7 +35,7 @@ export function ChangeEmailModal({setShowModal}:changeEmailModalProps) {
         {/* //step1 */}
         {emailChangeStep==="changeEmail" && <ChangeEmailForm setEmailChangeStep={setEmailChangeStep} setNewEmail={setNewEmail}/> }
         {/* step2 */}
-        {emailChangeStep==="sentOtpToNewEmail" &&<OTPNewEmailChange setEmailChangeStep={setEmailChangeStep} newEmail={newEmail} setShowModal={setShowModal}/>}
+        {emailChangeStep==="sentOtpToNewEmail"&& newEmail &&<OTPNewEmailChange setEmailChangeStep={setEmailChangeStep} newEmail={{newEmail}} setShowModal={setShowModal}/>}
         {/* <OTPNewEmailChange setEmailChangeStep={setEmailChangeStep} /> */}
         <AlertDialogFooter className="absolute right-3.5 top-3.5 ">
           <AlertDialogCancel><X /></AlertDialogCancel>

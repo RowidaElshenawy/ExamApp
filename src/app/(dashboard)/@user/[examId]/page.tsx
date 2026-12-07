@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useState } from "react";
-import { Flat } from "@alptugidin/react-circular-progress-bar";
 import { useParams } from "next/navigation";
 import Questions from "@/features/diploma/components/questions";
 import useQuestionNavigation from "@/features/diploma/hooks/use-question-navigation";
@@ -15,14 +14,14 @@ export default function QuestionsPage(){
     const [examState,setExamState]=useState<"Questions"|"Result">("Questions")
     const{resetQuestions,isLoading,error,questions,totalQuestions,answered,currentQuestion,disabledPrevButton,disabledNextButton,progressNumber,prevQuestion,nextQuestion}= useQuestionNavigation()
     const{min,sec,percentage,timeLeft,startAt,resetTime}=useExamTime()
-    const paramsResult=useParams();
+    const paramsResult=useParams<{examId:string}>();
     const examId=paramsResult.examId;
     const answersSentToBE={
         examId,
         answers,
         startedAt:startAt,
     }
-    const {mutate:result,data,isPending}=useResult(examId)
+    const {mutate:result,data,isPending}=useResult({examId})
     useEffect(()=>{
         if(timeLeft===0){
             result(answersSentToBE)
@@ -39,8 +38,13 @@ export default function QuestionsPage(){
                     // Questions
                     <Questions answers={answers} setAnswers={setAnswers} min={min} sec={sec} totalQuestions={totalQuestions} answered={answered}  currentQuestion={currentQuestion} disabledPrevButton={disabledPrevButton} disabledNextButton={disabledNextButton} progressNumber={progressNumber} prevQuestion={prevQuestion} nextQuestion={nextQuestion} percentage={percentage} result={result} answersSentToBE={answersSentToBE} setExamState={setExamState}/>:
                      // Result
-                    <Result data={data?.payload} setExamState={setExamState} examId={examId} setAnswers={setAnswers} resetQuestions={resetQuestions} resetTime={resetTime}/> 
-                }
+                      data?.status === true ? (
+                       <Result data={data?.payload} setExamState={setExamState} examId={examId} setAnswers={setAnswers} resetQuestions={resetQuestions} resetTime={resetTime}/> 
+                    ) : isPending ? (
+                        <p>Calculating result...</p>
+                    ) : (
+                        <p>Could not load result.</p>
+                    )}
             </div>
         </>
     )

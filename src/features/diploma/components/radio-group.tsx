@@ -43,7 +43,7 @@ export function RadioGroupFieldset({currentQuestion,answers,setAnswers,mode,sele
           const isSelected=answer?.id===selectedAnswer?.id;
           return(
             <Field key={answer?.id} orientation="horizontal" className={`p-4  ${mode==="questions" ? " bg-gray-50 hover:bg-gray-100 trasition-all duration-200" :isCorrect?" bg-emerald-50" :isSelected? "bg-red-50":""}`}>
-                <RadioGroupItem isCorrect={isCorrect} isSelected={isSelected} value={answer?.id} id={answer?.id} className={`${isCorrect?"border-emerald-600":isSelected?"border-red-600":""}`}/>
+                <RadioGroupItem isCorrect={isCorrect} isSelected={isSelected} value={answer?.id??""} id={answer?.id} className={`${isCorrect?"border-emerald-600":isSelected?"border-red-600":""}`}/>
                 <FieldLabel htmlFor={answer?.id} className="font-normal texty-gray-800 text-sm">
                     {answer?.text}
                 </FieldLabel>

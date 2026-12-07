@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 
 
-export default function VerifyOtpForm({email,setStep,handleEdit,onSubmit,form,isPending,error,data,emailFn,title,newEmail}:VerifyOtpFormProps){
+export default function VerifyOtpForm({email,handleEdit,onSubmit,form,isPending,error,data,emailFn,title,newEmail}:VerifyOtpFormProps){
 const [time,setTime]=useState(60)
 const resetTimer = () => {
     console.log(email,"otppppppp ")

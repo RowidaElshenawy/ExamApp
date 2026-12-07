@@ -1,6 +1,5 @@
 import { IDocumentFields } from "@/shared/types/api";
 import { NextRequest } from "next/server";
-import { number } from "zod";
 export type Answers={
         questionId:string;
         answerId: string;
@@ -26,7 +25,7 @@ export type ProgressWithLabelProps={
  export type RadioGroupFieldsetProps={
     currentQuestion:Question;
     answers:Answers;
-    setAnswers:(answers:Answers)=>void;
+    setAnswers:React.Dispatch<React.SetStateAction<Answers>>;
     mode:"result"|"questions";
     correctAnswer?:{
         id:string;
@@ -39,6 +38,11 @@ export type ProgressWithLabelProps={
     questionText?:string;
 }
 export type ExamState="Questions"|"Result";
+export type AnswersSentToBE = {
+    examId: string;
+    answers: Answers;
+    startedAt: string | null;
+};
 export type QuestionsProps={
     currentQuestion:Question;
     disabledPrevButton:boolean;
@@ -47,14 +51,15 @@ export type QuestionsProps={
     nextQuestion:()=>void;
     percentage:number;
     answers:Answers;
-    setAnswers:(answers:Answers)=>void;
-    result:(answersSentToBE:answersSentToBE)=>void;
-    answersSentToBE:{
-        examId:string;
-        answers:Answers;
-        startedAt:string;
-    };
-    setExamState:(examState:ExamState)=>Void;
+    setAnswers:React.Dispatch<React.SetStateAction<Answers>>;
+    result:(answersSentToBE:AnswersSentToBE)=>void;
+    answersSentToBE:AnswersSentToBE;
+    setExamState:(examState:ExamState)=>void;
+    min: string;
+    sec: number;
+    totalQuestions: number;
+    answered: number;
+    progressNumber: number;
 }
 
 export type QuestionsProgressProps={
@@ -75,7 +80,7 @@ export type getResultProps={
             questionId:string,
             answerId:string
         }[],
-        startedAt: string
+        startedAt: string|null
     }
 }
 export type analytic={
@@ -91,25 +96,46 @@ export type analytic={
             text: string;
         }
 }
-export type ResultProps={
-    data:{
-        submission: {
-        id: string,
-        examId: string,
-        examTitle: string,
+export type Result = {
+    submission: {
+        id: string;
+        userId: string;
+        examId: string;
+        examTitle: string;
+        exam: {
+            id: string;
+            title: string;
+            duration: number;
+        };
         score: number;
         totalQuestions: number;
         correctAnswers: number;
         wrongAnswers: number;
-        submittedAt:string;
-        },
-        analytics:analytic[],
+        startedAt: string;
+        submittedAt: string;
+        createdAt: string;
+        updatedAt: string;
     };
+    analytics: analytic[];
+};
+export type ResultProps={
+    data:Result;
+    // data:{
+    //     submission: {
+    //     id: string,
+    //     examId: string,
+    //     examTitle: string,
+    //     score: number;
+    //     totalQuestions: number;
+    //     correctAnswers: number;
+    //     wrongAnswers: number;
+    //     submittedAt:string;
+    //     },
+    //     analytics:analytic[],
+    // };
     examId:string;
     setExamState:(examState:ExamState)=>void;
-    setAnswers:(answers:Answers)=>void;
+    setAnswers: React.Dispatch<React.SetStateAction<Answers>>;
     resetQuestions:()=>void;
     resetTime:()=>void;
 }
-
-
