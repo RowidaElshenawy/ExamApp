@@ -48,7 +48,7 @@ export default function CreateStrongPassword({userInfo,setStep,paths,setPaths,se
       if (!error) return;
       if(error){
         setPaths(newPaths);
-        setErrorRegister(error);
+        setErrorRegister(errors);
         if(newPaths && newPaths.includes("password")) passwordRef.current?.focus()
       }
     },[error])

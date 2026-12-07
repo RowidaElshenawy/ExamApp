@@ -27,8 +27,8 @@ export type PasswordFormProps= FormProps &{
     buttonText:string;
     tokenErrors?:string;
     title?:string;
-    labelCurrentPassword:string;
-    nameCurrentPassword:string;
+    labelCurrentPassword?:string;
+    nameCurrentPassword?:string;
 }
 
 //DiplomaButton
