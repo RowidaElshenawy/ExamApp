@@ -9,8 +9,7 @@
 //   searchParams:Promise<{}>;
 // }
 
-
-// export default  function ({params,searchParams}:IQuizeProps) {
+// export default  function QuizPage ({params,searchParams}:IQuizeProps) {
 //     // const paramsResult=await params;
 //     // const searchparamsResult=await searchParams;
 //     // const {data}=useExam();
