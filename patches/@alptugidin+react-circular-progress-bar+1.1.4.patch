@@ -1,0 +1,10 @@
+diff --git a/node_modules/@alptugidin/react-circular-progress-bar/index.d.ts b/node_modules/@alptugidin/react-circular-progress-bar/index.d.ts
+index 4b4cae8..c7c213f 100644
+--- a/node_modules/@alptugidin/react-circular-progress-bar/index.d.ts
++++ b/node_modules/@alptugidin/react-circular-progress-bar/index.d.ts
+@@ -113,4 +113,4 @@ type FontFamily =
+ declare const Flat: React.FC<IFlat>
+ declare const Heat: React.FC<IHeat>
+ declare const Nested: React.FC<INested>
+-export { IFlat, IHeat, INested, SignPosition };
++export { IFlat, IHeat, INested, SignPosition,Flat };
